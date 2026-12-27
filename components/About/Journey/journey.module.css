@@ -1,0 +1,325 @@
+.track {
+  color: #172f2a;
+  isolation: isolate;
+}
+.stage {
+  --night: 0;
+  --rise: 0;
+  --descent: 0;
+  --progress: 0;
+  --galway: 1;
+  --bay: 0;
+  background: radial-gradient(
+    ellipse at 50% 68%,
+    #165058,
+    #092630 56%,
+    #061720 100%
+  );
+}
+.galway,
+.bay {
+  position: relative;
+  height: clamp(580px, 72vw, 810px);
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+}
+.galway {
+  background: linear-gradient(115deg, #fcf0d7 5%, #fce9c7 35%, #b5d5cd);
+}
+.bay {
+  background: linear-gradient(115deg, #ffdb99 3%, #ffc586 50%, #fa915a);
+}
+.landscape {
+  position: absolute;
+  bottom: 0;
+  width: 108%;
+  left: -4%;
+  height: clamp(56cqh, 45cqw, 78cqh);
+  background: url("/static/assets/journey/galway.webp") 83% bottom / 100% 100%
+    no-repeat;
+  mask-image: linear-gradient(transparent, black 16%);
+}
+.bay .landscape {
+  background-image: url("/static/assets/journey/san-francisco.webp");
+  background-position: 79% bottom;
+}
+.copy {
+  position: absolute;
+  top: 8%;
+  left: max(7%, (100% - 1240px) / 2);
+  width: 53%;
+}
+.copy h3 {
+  font: 600 min(7.7cqw, 13cqh, 128px)/1.08 var(--serif);
+  letter-spacing: -0.06em;
+  margin-left: -0.04em;
+}
+.bay h3 {
+  font-size: min(7.25cqw, 12cqh, 120px);
+}
+.copy h3 span {
+  color: #d95425;
+}
+.copy p:first-child {
+  color: #753018;
+  margin-bottom: min(1.75cqh, 14px);
+}
+.copy p:last-child {
+  max-width: 38ch;
+  margin-top: min(2.2cqh, 20px);
+  font-size: clamp(17px, min(1.52cqw, 2.85cqh), 24px);
+  line-height: 1.48;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.sky,
+.controls,
+.miles {
+  display: none;
+}
+.track[data-motion] {
+  height: calc(340svh - var(--header));
+}
+[data-motion] .stage {
+  position: sticky;
+  top: var(--header);
+  height: calc(100svh - var(--header));
+  overflow: hidden;
+  container-type: size;
+}
+[data-motion] .galway,
+[data-motion] .bay,
+[data-motion] .sky {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-motion] .galway {
+  opacity: calc(1 - var(--rise));
+}
+[data-motion] .bay {
+  opacity: var(--descent);
+}
+[data-motion] .sky {
+  opacity: 1;
+  pointer-events: none;
+}
+[data-motion] .galway .landscape {
+  transform: translate3d(
+    calc((var(--progress) - 0.08) * 11%),
+    calc(var(--rise) * 75%),
+    0
+  );
+}
+[data-motion] .bay .landscape {
+  transform: translate3d(
+    calc((var(--progress) - 0.92) * 11%),
+    calc((1 - var(--descent)) * 75%),
+    0
+  );
+}
+[data-motion] .galway .copy {
+  opacity: var(--galway);
+  transform: translateY(calc((1 - var(--galway)) * 30%));
+}
+[data-motion] .bay .copy {
+  opacity: var(--bay);
+  transform: translateY(calc((1 - var(--bay)) * 30%));
+}
+[data-motion] .miles {
+  display: block;
+  position: absolute;
+  top: 7%;
+  width: 100%;
+  text-align: center;
+  color: #fff6de;
+  font: 600 min(8.5cqh, 10cqw, 94px)/1.1 var(--serif);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  opacity: clamp(0, calc((var(--night) - 0.72) * 4), 1);
+  transform: translateY(calc((1 - var(--night)) * 40%));
+}
+.miles small {
+  display: block;
+  font:
+    500 clamp(14px, 1.3vw, 19px)/1.3 var(--font-body),
+    sans-serif;
+  letter-spacing: 0.015em;
+  margin-top: 0.7em;
+  color: #d4e5d7;
+}
+[data-motion] .controls {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  color: #fffaf0;
+  background: linear-gradient(transparent, #071f21c4);
+  padding: clamp(50px, 9cqh, 94px) 7% clamp(16px, 4cqh, 42px);
+}
+.controls a {
+  border-radius: 50%;
+  border: 1px solid #fff9;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.controls a:hover {
+  color: white;
+  background: #ffffff30;
+  transform: translateY(3px);
+}
+.route {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  gap: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  text-shadow: 0 1px 5px #002b29;
+}
+.route i {
+  position: relative;
+  display: block;
+  width: clamp(78px, 14vw, 200px);
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    #ffac72 calc(var(--progress) * 100%),
+    #ffffff80 0
+  );
+}
+.route i::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--progress) * 100%);
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #fffaf0;
+  box-shadow: 0 0 0 4px #ffffff30;
+}
+@container (aspect-ratio < 1.34) {
+  .galway .landscape,
+  .bay .landscape {
+    background-size: cover;
+  }
+  .copy {
+    width: 75%;
+  }
+  .copy h3,
+  .bay h3 {
+    font-size: min(8.35cqw, 10cqh);
+  }
+}
+@container (aspect-ratio < 1) {
+  .copy {
+    width: 88%;
+    left: 6%;
+    top: 7%;
+  }
+  .copy h3 {
+    font-size: min(16cqw, 10.5cqh);
+  }
+  .bay h3 {
+    font-size: min(12.4cqw, 10cqh);
+  }
+  .copy p:last-child {
+    font-size: clamp(16px, 2.35cqh, 20px);
+    max-width: 35ch;
+  }
+  .route {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .route i {
+    width: 18vw;
+  }
+  .stage .controls {
+    padding-inline: 6%;
+  }
+}
+@container (height < 570px) {
+  .copy {
+    top: 5%;
+  }
+  .copy p:last-child {
+    font-size: 16px;
+    line-height: 1.36;
+    margin-top: 8px;
+    max-width: 43ch;
+  }
+  .copy p:first-child {
+    margin-bottom: 5px;
+  }
+}
+@media (max-width: 365px) {
+  .route i {
+    width: 14vw;
+  }
+  .route {
+    font-size: 12px;
+  }
+}
+
+@container (height < 635px) and (aspect-ratio < 1) {
+  .copy p:last-child {
+    font-size: 15px;
+    line-height: 1.35;
+    margin-top: 8px;
+  }
+  .copy h3,
+  .bay h3 {
+    font-size: min(10.5cqw, 9cqh);
+  }
+  .copy {
+    top: 4%;
+  }
+}
+@container (aspect-ratio > 2.2) {
+  .landscape {
+    background-size: cover;
+    background-position-y: 60%;
+    mask-image: linear-gradient(transparent, black 24%);
+  }
+  .copy {
+    top: 4%;
+  }
+  .copy h3,
+  .bay h3 {
+    font-size: 10cqh;
+  }
+  .copy p:last-child {
+    max-width: 56ch;
+  }
+}
+
+@container (height < 470px) {
+  .copy {
+    top: 4%;
+  }
+  .copy h3,
+  .bay h3 {
+    font-size: min(10cqh, 9cqw);
+  }
+  .copy p:last-child {
+    font-size: 15px;
+    line-height: 1.28;
+    margin-top: 6px;
+  }
+  .copy p:first-child {
+    font-size: 10px;
+  }
+  .miles small {
+    margin-top: 4px;
+  }
+}

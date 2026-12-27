@@ -9,6 +9,7 @@ The site is a responsive, single-page Next.js application built around four sect
 ## Highlights
 
 - Responsive image carousel with keyboard controls and reduced-motion support
+- Scroll through an illustrated journey from Galway to San Francisco, with static scenes for reduced motion and short screens. The globe uses [Natural Earth land data](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) sampled at one-degree intervals.
 - Professional experience timeline and skills grid
 - Interactive Google Map with a static fallback when no API key is configured
 - Validated Formspree contact form with graceful error and unavailable states
