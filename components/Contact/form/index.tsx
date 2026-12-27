@@ -81,19 +81,15 @@ const ContactForm = ({ formspree }: { formspree: FormspreeUrl }) => {
 
       // first name
       if (fields.includes("firstName")) {
-        if (!firstName) {
+        if (!firstName.trim()) {
           errors.firstName = "Can't be empty.";
-        } else if (firstName.length < 3) {
-          errors.firstName = "Come on, enter a real name";
         }
       }
 
       // last name
       if (fields.includes("lastName")) {
-        if (!lastName) {
+        if (!lastName.trim()) {
           errors.lastName = "Can't be empty.";
-        } else if (lastName.length < 3) {
-          errors.lastName = "Come on, enter a real name";
         }
       }
 
@@ -111,7 +107,7 @@ const ContactForm = ({ formspree }: { formspree: FormspreeUrl }) => {
         if (!message) {
           errors.message = "Can't be empty.";
         } else if (message.length < 20) {
-          errors.message = "Come on, enter a proper question!";
+          errors.message = "Please write at least 20 characters.";
         }
       }
 
@@ -183,7 +179,10 @@ const ContactForm = ({ formspree }: { formspree: FormspreeUrl }) => {
           setIsSubmitting(false);
 
           if (xhr.status === 200) {
-            form.reset();
+            setFirstName("");
+            setLastName("");
+            setEmail("");
+            setMessage("");
             setStatus("success");
             return;
           }
@@ -211,7 +210,7 @@ const ContactForm = ({ formspree }: { formspree: FormspreeUrl }) => {
       <form
         id="contact-form"
         noValidate
-        autoComplete="off"
+        autoComplete="on"
         onSubmit={submitForm}
         action={formspree ?? undefined}
         method="POST"
@@ -254,6 +253,7 @@ const ContactForm = ({ formspree }: { formspree: FormspreeUrl }) => {
               margin="normal"
               variant="filled"
               name="email"
+              type="email"
               error={status === "error" && errorFields.email !== ""}
               helperText={status === "error" ? errorFields.email : ""}
               value={email}
@@ -266,7 +266,7 @@ const ContactForm = ({ formspree }: { formspree: FormspreeUrl }) => {
             <TextField
               fullWidth
               multiline
-              rows="6"
+              rows="4"
               label={contactStrings.question}
               margin="normal"
               variant="filled"
@@ -290,7 +290,7 @@ const ContactForm = ({ formspree }: { formspree: FormspreeUrl }) => {
           )}
           {isDisabled && <p role="status">{UNAVAILABLE}</p>}
           {status === "success" ? (
-            <p>{contactStrings.thanks}</p>
+            <p role="status">{contactStrings.thanks}</p>
           ) : (
             <Button
               variant="contained"

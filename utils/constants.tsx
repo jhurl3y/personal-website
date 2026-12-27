@@ -12,7 +12,6 @@ import SQL from "../public/static/assets/icons/sql.svg";
 import SystemDesign from "../public/static/assets/icons/system_design.svg";
 import Testing from "../public/static/assets/icons/testing.svg";
 import { skillStrings, experienceStrings } from "./strings";
-import type { FeaturedPlaylist } from "./types";
 
 export const PAGES = ["home", "about", "experience", "contact"];
 
@@ -36,6 +35,7 @@ export const HERO_IMAGES = [
     alt: "Standing on the edge of Table Mountain looking down over Table Bay and the city of Cape Town at dusk",
     location: "Table Mountain, Cape Town",
     coords: "33.9628\u00b0S  18.4098\u00b0E",
+    focus: "42% 52%",
     desktopSrc: "/static/assets/images/first_image.webp",
   },
   {
@@ -43,6 +43,7 @@ export const HERO_IMAGES = [
     alt: "On the sea wall at sunset, with the Pacific on one side and cliff-top apartment blocks running along the shoreline",
     location: "Miraflores, Lima",
     coords: "12.1219\u00b0S  77.0297\u00b0W",
+    focus: "71% 50%",
     desktopSrc: `${DESKTOP}one.jpg`,
   },
   {
@@ -50,6 +51,7 @@ export const HERO_IMAGES = [
     alt: "On a volcano summit ridge with three of us shoulder to shoulder and a steam plume rising behind",
     location: "Volcano summit, Andes",
     coords: "16.2940\u00b0S  71.4090\u00b0W",
+    focus: "40% 50%",
     desktopSrc: `${DESKTOP}two.jpg`,
   },
   {
@@ -57,6 +59,7 @@ export const HERO_IMAGES = [
     alt: "Beside a pale turquoise altiplano lagoon ringed by salt flats, with snow-capped volcanoes on the far shore",
     location: "Altiplano lagoon, Bolivia",
     coords: "22.5000\u00b0S  67.8000\u00b0W",
+    focus: "51% 52%",
     desktopSrc: `${DESKTOP}three.jpg`,
   },
   {
@@ -64,6 +67,7 @@ export const HERO_IMAGES = [
     alt: "Leaning on the stone wall at Cape Point beside the plaque marking the remains of a secret 1943 radar station, open ocean behind",
     location: "Cape Point, South Africa",
     coords: "34.3568\u00b0S  18.4970\u00b0E",
+    focus: "55% 50%",
     desktopSrc: `${DESKTOP}four.jpg`,
   },
   {
@@ -71,6 +75,7 @@ export const HERO_IMAGES = [
     alt: "On a restaurant balcony above the bay, mountains falling away to the water on both sides",
     location: "Cape Peninsula, South Africa",
     coords: "34.0500\u00b0S  18.3500\u00b0E",
+    focus: "23% 50%",
     desktopSrc: `${DESKTOP}five.jpg`,
   },
   {
@@ -78,6 +83,7 @@ export const HERO_IMAGES = [
     alt: "Above the closing hole at Pebble Beach, the fairway running down to the Pacific under low cloud",
     location: "Pebble Beach, California",
     coords: "36.5680\u00b0N 121.9500\u00b0W",
+    focus: "14% 50%",
     desktopSrc: `${DESKTOP}six.jpg`,
   },
   {
@@ -85,6 +91,7 @@ export const HERO_IMAGES = [
     alt: "Standing on a railway line running dead straight across a salt flat, volcanoes on the horizon",
     location: "Salar de Uyuni, Bolivia",
     coords: "20.5000\u00b0S  67.5000\u00b0W",
+    focus: "50% 50%",
     desktopSrc: `${DESKTOP}seven.jpg`,
   },
 ];
@@ -110,25 +117,23 @@ export const MAP_ZOOM = 13;
 
 export const LOCATIONS = [
   {
-    name: "galway",
+    name: "galway" as const,
     lat: 53.27,
     lng: -9.057,
   },
   {
-    name: "dublin",
+    name: "dublin" as const,
     lat: 53.35,
     lng: -6.26,
   },
   {
-    name: "sf",
+    name: "sf" as const,
     lat: 37.8,
     lng: -122.42,
   },
 ];
 
 export const EMAIL = "jhurley070@gmail.com";
-
-export const PHONE = "+35385-242-8831";
 
 export const MAP_STYLES = [
   {
@@ -405,15 +410,6 @@ export const experience = [
 ];
 
 export const fadeDuration = 300;
-
-export const FEATURED_PLAYLIST: FeaturedPlaylist = {
-  href: "https://open.spotify.com/playlist/37i9dQZF1EpAh9wBJPJbF3",
-  label: "Current rotation",
-  title: "A soundtrack for the road",
-  description: "A selection of what I have been listening to lately.",
-};
-
-export const WIDGET_HEIGHT = 352;
 
 export const TRANSITION_DURATION = 300;
 

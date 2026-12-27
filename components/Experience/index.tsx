@@ -1,40 +1,78 @@
-import React from "react";
-import { Slide } from "react-awesome-reveal";
-import Container from "@mui/material/Container";
-import Typography from "@mui/material/Typography";
-import { fadeDuration } from "../../utils/constants";
-import Timeline from "./timeline";
-import Skills from "./skills";
-import Link from "@mui/material/Link";
-import PictureAsPdfIcon from "@mui/icons-material/PictureAsPdf";
-import { experienceStrings } from "../../utils/strings";
-import styles from "./styles";
+import NorthEast from "@mui/icons-material/NorthEast";
+import Image from "next/image";
+import { CAPABILITY_GROUPS, experience } from "../../utils/constants";
+import styles from "./experience.module.css";
+import Add from "@mui/icons-material/Add";
 
-const Experience = () => {
+export default function Experience() {
   return (
-    <Container sx={styles.container} maxWidth={false}>
-      <Slide duration={fadeDuration} direction="right" triggerOnce>
-        <Typography variant="h2" align="center" sx={styles.heading}>
-          {experienceStrings.experience}
-        </Typography>
-      </Slide>
-      <Timeline />
-      <Slide duration={fadeDuration} direction="left" triggerOnce>
-        <Typography variant="h3" align="center" sx={styles.heading}>
-          Skills
-        </Typography>
-      </Slide>
-      <Container maxWidth="lg" sx={styles.skills}>
-        <Skills />
-        <Slide duration={fadeDuration} direction="left" triggerOnce>
-          <Link href="/cv.pdf" title="cv" target="_blank" sx={styles.cv}>
-            <PictureAsPdfIcon />
-            <span>{experienceStrings.cv}</span>
-          </Link>
-        </Slide>
-      </Container>
-    </Container>
+    <section
+      className="section"
+      id="experience"
+      aria-labelledby="experience-title"
+    >
+      <div className={`wrap ${styles.layout}`}>
+        <div>
+          <p className="kicker">Work &amp; education</p>
+          <h2 id="experience-title">
+            Experience<span>.</span>
+          </h2>
+          <a
+            className="text-link"
+            href="/cv.pdf"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View full CV <NorthEast />
+          </a>
+          <figure className={styles.memories}>
+            <Image
+              src="/static/assets/images/about.webp"
+              width={499}
+              height={597}
+              alt="Holding a hurling trophy, travelling in the Andes, and celebrating graduation"
+            />
+            <figcaption>A few highlights</figcaption>
+          </figure>
+        </div>
+        <ol className={styles.timeline}>
+          {experience.map(({ date, title, location, tasks, skills }) => (
+            <li key={date}>
+              <p className={styles.date}>
+                {date} · {location}
+              </p>
+              <h3>{title}</h3>
+              <p>{tasks}</p>
+              {skills && <small>{skills.replaceAll(" | ", "  ·  ")}</small>}
+            </li>
+          ))}
+        </ol>
+        <div>
+          <p className="kicker">Skills</p>
+          <h2>
+            My toolkit<span>.</span>
+          </h2>
+        </div>
+        <div>
+          {CAPABILITY_GROUPS.map(({ title, skills, icon }) => (
+            <details key={title} className={styles.skills}>
+              <summary>
+                <span aria-hidden="true">{icon}</span>
+                {title}
+                <Add />
+              </summary>
+              <div className={styles.lists}>
+                {skills.map((skill) => (
+                  <div key={skill.name}>
+                    <h3>{skill.title}</h3>
+                    <div dangerouslySetInnerHTML={{ __html: skill.content }} />
+                  </div>
+                ))}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   );
-};
-
-export default Experience;
+}

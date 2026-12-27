@@ -47,7 +47,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Environment variables
 
-The application runs without external credentials: the map switches to a static fallback and the contact form is disabled. To enable both integrations locally, create `.env.local`:
+Without external credentials the site shows an illustrated route and a direct email link. To enable the interactive map and contact form locally, create `.env.local`:
 
 ```dotenv
 GOOGLE_MAPS_API_KEY="your-google-maps-api-key"

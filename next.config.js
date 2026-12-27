@@ -1,5 +1,6 @@
 // next.config.js
 module.exports = {
+  devIndicators: false,
   images: {
     // next/image refuses remote hosts that are not listed here, so without this
     // every carousel slide beyond the local first one fails to load.

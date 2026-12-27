@@ -5,7 +5,6 @@ import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
 import { fontVariables } from "../src/fonts";
 import Providers from "./providers";
 import { metaStrings } from "../utils/strings";
-import "react-vertical-timeline-component/style.min.css";
 import "../src/styles.css";
 
 // The FontAwesome library is registered in providers.tsx, not here - it has to
