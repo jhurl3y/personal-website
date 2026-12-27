@@ -1,44 +1,54 @@
-import Image from "next/image";
 import NorthEast from "@mui/icons-material/NorthEast";
+import Journey from "./Journey";
 import styles from "./about.module.css";
+
+const interests = [
+  { title: "Hurling" },
+  { title: "Jiu-jitsu" },
+  { title: "Tech" },
+  { title: "Travel photos", href: "https://blog.jameshurley.ie/photos" },
+];
 
 export default function About() {
   return (
-    <section className="section tint" id="about" aria-labelledby="about-title">
-      <div className={`wrap ${styles.about}`}>
-        <div>
-          <p className="kicker">About me</p>
-          <h2 id="about-title">
-            From Galway to San&nbsp;Francisco<span>.</span>
-          </h2>
-          <p className={styles.story}>
-            I grew up in Galway on the west coast of Ireland. After a few years
-            building software in Galway and Dublin, I moved to San Francisco,
-            where I work on machine learning at SurveyMonkey.
-          </p>
-          <p className={styles.story}>
-            Lately I’ve been building AI agents, the tools they use, and the
-            systems that keep them running. Away from the keyboard, I’m into
-            hurling, travelling, and a bit of craic over a pint.
-          </p>
-          <a
-            className="text-link"
-            href="https://blog.jameshurley.ie/photos"
-            target="_blank"
-            rel="noreferrer"
-          >
-            More photos from my travels <NorthEast />
-          </a>
-        </div>
-        <Image
-          className={styles.bay}
-          src="/static/assets/images/bay.webp"
-          width={1536}
-          height={1024}
-          sizes="(max-width:760px) 90vw, 48vw"
-          alt="Sketch of the Golden Gate Bridge and San Francisco Bay"
-        />
-      </div>
+    <section id="about" aria-labelledby="about-title">
+      <h2 className={styles.hidden} id="about-title">
+        From Galway to San Francisco
+      </h2>
+      <Journey />
+      <section
+        id="interests"
+        aria-labelledby="interests-title"
+        tabIndex={-1}
+        className={`section wrap ${styles.interests}`}
+      >
+        <h2 id="interests-title">
+          Outside work<span>.</span>
+        </h2>
+        <p className={styles.intro}>
+          I play hurling, train in jiu-jitsu and go running to keep fit. I’m
+          also into tech and love to travel.
+        </p>
+        <ul>
+          {interests.map(({ title, href }) => (
+            <li key={title}>
+              {href ? (
+                <a href={href} target="_blank" rel="noreferrer">
+                  <div aria-hidden="true" className={styles.object} />
+                  <span>
+                    {title} <NorthEast fontSize="small" />
+                  </span>
+                </a>
+              ) : (
+                <>
+                  <div aria-hidden="true" className={styles.object} />
+                  {title}
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   );
 }
