@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { contactStrings } from "../../utils/strings";
 import { GoogleMap, Polyline, useJsApiLoader } from "@react-google-maps/api";
 import { LOCATIONS } from "../../utils/constants";
 import type { SxProps, Theme } from "@mui/material/styles";
@@ -63,11 +63,12 @@ const LoadedMap = ({
   polylineData,
   polylineOptions,
 }: LoadedMapProps) => {
-  const { isLoaded } = useJsApiLoader({
+  const { isLoaded, loadError } = useJsApiLoader({
     id: "google-map-script",
     googleMapsApiKey: apiKey,
   });
 
+  if (loadError) return <MapFallback />;
   if (!isLoaded) return null;
 
   return (
@@ -82,37 +83,42 @@ const LoadedMap = ({
   );
 };
 
-// Shown when GOOGLE_MAPS_API_KEY is absent. Makes no network request.
+// A simple route drawing also works offline or without a Maps key.
 const MapFallback = () => (
-  <Box
-    sx={(theme) => {
-      const palette = theme.vars?.palette ?? theme.palette;
-
-      return {
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: theme.spacing(4),
-        backgroundColor: palette.experienceSurface,
-        color: palette.chalk,
-        textAlign: "center",
-      };
-    }}
+  <svg
+    viewBox="0 0 540 170"
+    width="100%"
+    height="100%"
+    role="img"
+    aria-label="From Galway to Dublin to San Francisco"
+    style={{ display: "block", maxWidth: 620, margin: "auto" }}
   >
-    <Typography component="p" variant="overline" sx={{ margin: 0 }}>
-      Route currently unavailable
-    </Typography>
-    <Typography component="p" sx={{ margin: 0 }}>
-      Galway · Dublin · San Francisco
-    </Typography>
-    <Box component="ul" sx={{ display: "none" }}>
-      {LOCATIONS.map(({ name }) => (
-        <li key={name}>{name}</li>
-      ))}
-    </Box>
-  </Box>
+    <path
+      d="M66 92 Q148 16 222 92 T444 92"
+      fill="none"
+      stroke="currentColor"
+      strokeDasharray="6 6"
+      strokeWidth="2"
+    />
+    {LOCATIONS.map(({ name }, i) => (
+      <g key={name} transform={`translate(${[66, 222, 444][i]} 92)`}>
+        <circle r="8" fill="var(--orange)" />
+        <text
+          y={i === 0 ? 40 : -28}
+          textAnchor="middle"
+          fill="currentColor"
+          fontFamily="var(--script)"
+          fontSize="30"
+        >
+          {contactStrings[name]}
+        </text>
+      </g>
+    ))}
+    <path
+      d="M147 52l-26-14 7-2 33 12 23-5q14 0 3 7l-25 5-23 23-7 1 14-21-19 3-10-8 4-1 8 3z"
+      fill="var(--orange)"
+    />
+  </svg>
 );
 
 const MapContainer = ({

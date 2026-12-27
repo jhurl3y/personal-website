@@ -1,52 +1,29 @@
-import Box from "@mui/material/Box";
+import ArrowUpward from "@mui/icons-material/ArrowUpward";
 import { useIsClient } from "../../utils/useIsClient";
-import Container from "@mui/material/Container";
-import Typography from "@mui/material/Typography";
-import Linkedin from "../../public/static/assets/icons/linkedin.svg";
-import Github from "../../public/static/assets/icons/github.svg";
-import Twitter from "../../public/static/assets/icons/twitter.svg";
-import Image from "next/image";
-import { footerStrings } from "../../utils/strings";
-import styles from "./styles";
+import Socials from "../Socials";
+import SmoothAnchor from "../Navbar/smoothAnchor";
+import styles from "./footer.module.css";
 
-const Footer = () => {
-  // Client-only: a build-time year goes stale on 1 January, and computing it
-  // during SSR risks a hydration mismatch across midnight on New Year's Eve.
+export default function Footer() {
   const year = useIsClient() ? new Date().getFullYear() : null;
-
   return (
-    <div>
-      <Container sx={styles.container} maxWidth={false}>
-        <Box sx={styles.social}>
-          <a
-            href="https://www.linkedin.com/in/jhurley1/"
-            title="linkedin"
-            target="_blank"
-          >
-            <Image src={Linkedin} width={40} height={40} alt="linkedin" />
-          </a>
-          <a href="https://github.com/jhurl3y" title="github" target="_blank">
-            <Image src={Github} width={40} height={40} alt="github" />
-          </a>
-          <a
-            href="https://twitter.com/hurley_19"
-            title="twitter"
-            target="_blank"
-          >
-            <Image src={Twitter} width={40} height={40} alt="twitter" />
-          </a>
-        </Box>
-        <Box sx={styles.disclaimer}>
-          <Typography align="center">
-            {year === null
-              ? ""
-              : footerStrings.copyright.replace("{year}", String(year))}
-          </Typography>
-          <Typography align="center">{footerStrings.rights}</Typography>
-        </Box>
-      </Container>
-    </div>
+    <footer className={`wrap ${styles.footer}`}>
+      <p>© {year} James Hurley</p>
+      <Socials />
+      <SmoothAnchor
+        href="#home"
+        offset={() => document.querySelector("header")?.offsetHeight ?? 0}
+        sx={{
+          color: "inherit",
+          fontSize: "14px",
+          textDecoration: "none",
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "6px",
+        }}
+      >
+        Back to top <ArrowUpward fontSize="small" />
+      </SmoothAnchor>
+    </footer>
   );
-};
-
-export default Footer;
+}

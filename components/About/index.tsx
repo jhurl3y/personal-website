@@ -1,56 +1,44 @@
-import React from "react";
 import Image from "next/image";
-import Container from "@mui/material/Container";
-import Typography from "@mui/material/Typography";
-import Grid from "@mui/material/Grid";
-import { Slide } from "react-awesome-reveal";
-import RightRail from "./rightRail";
-import ListeningRoom from "./ListeningRoom";
-import { aboutStrings } from "../../utils/strings";
-import styles from "./styles";
-import { FEATURED_PLAYLIST, fadeDuration } from "../../utils/constants";
+import NorthEast from "@mui/icons-material/NorthEast";
+import styles from "./about.module.css";
 
-const About = () => {
+export default function About() {
   return (
-    <Container sx={styles.container} maxWidth={false}>
-      <Slide duration={fadeDuration} direction="right" triggerOnce>
-        <Typography variant="h2" align="center" sx={styles.heading}>
-          {aboutStrings.about}
-        </Typography>
-      </Slide>
-      <Container sx={styles.aboutContent}>
-        <Grid container>
-          <Grid size={{ sm: 12, md: 6 }}>
-            <Slide duration={fadeDuration} direction="left" triggerOnce>
-              <Container maxWidth={false} sx={styles.imageContainer}>
-                <Image
-                  src="/static/assets/images/about.webp"
-                  width={499}
-                  height={597}
-                  alt="about me"
-                />
-              </Container>
-            </Slide>
-          </Grid>
-          <Grid size={{ sm: 12, md: 6 }}>
-            <Slide duration={fadeDuration} direction="right" triggerOnce>
-              <RightRail />
-            </Slide>
-          </Grid>
-        </Grid>
-      </Container>
-      <Slide duration={fadeDuration} direction="left" triggerOnce>
-        <Typography variant="h2" align="center" sx={styles.subHeading}>
-          {aboutStrings.music}
-        </Typography>
-      </Slide>
-      <Container sx={styles.musicContent}>
-        <Slide duration={fadeDuration} direction="right" triggerOnce>
-          <ListeningRoom playlist={FEATURED_PLAYLIST} />
-        </Slide>
-      </Container>
-    </Container>
+    <section className="section tint" id="about" aria-labelledby="about-title">
+      <div className={`wrap ${styles.about}`}>
+        <div>
+          <p className="kicker">About me</p>
+          <h2 id="about-title">
+            From Galway to San&nbsp;Francisco<span>.</span>
+          </h2>
+          <p className={styles.story}>
+            I grew up in Galway on the west coast of Ireland. After a few years
+            building software in Galway and Dublin, I moved to San Francisco,
+            where I work on machine learning at SurveyMonkey.
+          </p>
+          <p className={styles.story}>
+            Lately I’ve been building AI agents, the tools they use, and the
+            systems that keep them running. Away from the keyboard, I’m into
+            hurling, travelling, and a bit of craic over a pint.
+          </p>
+          <a
+            className="text-link"
+            href="https://blog.jameshurley.ie/photos"
+            target="_blank"
+            rel="noreferrer"
+          >
+            More photos from my travels <NorthEast />
+          </a>
+        </div>
+        <Image
+          className={styles.bay}
+          src="/static/assets/images/bay.webp"
+          width={1536}
+          height={1024}
+          sizes="(max-width:760px) 90vw, 48vw"
+          alt="Sketch of the Golden Gate Bridge and San Francisco Bay"
+        />
+      </div>
+    </section>
   );
-};
-
-export default About;
+}

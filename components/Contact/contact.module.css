@@ -1,0 +1,40 @@
+.contact {
+  display: grid;
+  grid-template-columns: 42% 52%;
+  gap: 44px 6%;
+  align-items: start;
+}
+.intro {
+  color: var(--secondary);
+  max-width: 36ch;
+  margin: 22px 0;
+  font-size: 19px;
+}
+
+.sketch {
+  align-self: center;
+}
+.route {
+  grid-column: 1/-1;
+}
+.cities {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 18px;
+  font-size: 15px;
+}
+.cities button {
+  min-height: 44px;
+}
+.cities button[aria-pressed="true"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+@media (max-width: 760px) {
+  .contact {
+    grid-template-columns: 100%;
+    gap: 26px;
+  }
+}

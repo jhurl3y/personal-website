@@ -15,14 +15,8 @@ export type HeroImage = {
   location: string;
   /** Display-formatted lat/long, e.g. "33.9628°S  18.4098°E". */
   coords: string;
+  focus: string;
   desktopSrc: string;
-};
-
-export type FeaturedPlaylist = {
-  href: string;
-  label: string;
-  title: string;
-  description: string;
 };
 
 /**

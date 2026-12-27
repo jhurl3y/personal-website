@@ -1,0 +1,26 @@
+.about {
+  display: grid;
+  grid-template-columns: 46% 49%;
+  align-items: center;
+  gap: 52px 5%;
+}
+.story {
+  font-size: clamp(17px, 1.3vw, 20px);
+  color: var(--secondary);
+  margin: 18px 0;
+}
+.bay {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+:global(.dark) .bay {
+  mix-blend-mode: screen;
+  filter: invert(1) hue-rotate(180deg);
+}
+@media (max-width: 760px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

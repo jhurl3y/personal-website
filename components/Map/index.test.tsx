@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import MapContainer from "./index";
 import { LOCATIONS } from "../../utils/constants";
+import { contactStrings } from "../../utils/strings";
 
 // useJsApiLoader is a hook, so it cannot be called conditionally. The guard
 // therefore has to live in a child that is only mounted when a key exists -
@@ -30,7 +31,7 @@ describe("with no API key", () => {
   it("lists the cities instead of the map", () => {
     renderMap(null);
     for (const { name } of LOCATIONS) {
-      expect(screen.getByText(name)).toBeInTheDocument();
+      expect(screen.getByText(contactStrings[name])).toBeInTheDocument();
     }
   });
 
@@ -48,6 +49,6 @@ describe("with an API key", () => {
     renderMap("a-key");
     expect(useJsApiLoader).toHaveBeenCalled();
     expect(screen.getByTestId("google-map")).toBeInTheDocument();
-    expect(screen.queryByText(LOCATIONS[0].name)).not.toBeInTheDocument();
+    expect(screen.queryByText(contactStrings.galway)).not.toBeInTheDocument();
   });
 });
