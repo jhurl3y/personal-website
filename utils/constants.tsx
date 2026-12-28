@@ -1,19 +1,6 @@
-import Image from "next/image";
-import AI from "../public/static/assets/icons/ai.svg";
-import Python from "../public/static/assets/icons/python.svg";
-import Javascript from "../public/static/assets/icons/javascript.svg";
-import WebDev from "../public/static/assets/icons/web_dev.svg";
-import Cloud from "../public/static/assets/icons/cloud.svg";
-import Infrastructure from "../public/static/assets/icons/infrastructure.svg";
-import Git from "../public/static/assets/icons/git.svg";
-import Algorithms from "../public/static/assets/icons/algorithms.svg";
-import ABTesting from "../public/static/assets/icons/a_b_testing.svg";
-import SQL from "../public/static/assets/icons/sql.svg";
-import SystemDesign from "../public/static/assets/icons/system_design.svg";
-import Testing from "../public/static/assets/icons/testing.svg";
-import { skillStrings, experienceStrings } from "./strings";
+import { experienceStrings } from "./strings";
 
-export const PAGES = ["home", "about", "experience", "contact"];
+export const PAGES = ["home", "about", "projects", "experience", "contact"];
 
 const DESKTOP =
   "https://hurley-site-images.s3-eu-west-1.amazonaws.com/minified_new/desktop/";
@@ -93,6 +80,30 @@ export const HERO_IMAGES = [
     coords: "20.5000\u00b0S  67.5000\u00b0W",
     focus: "50% 50%",
     desktopSrc: `${DESKTOP}seven.jpg`,
+  },
+  {
+    id: "streets",
+    location: "San Francisco",
+    coords: "37.7749°N 122.4194°W",
+    alt: "A view down a steep San Francisco street between rows of houses",
+    desktopSrc: "https://d3sh7ah1ts7yf7.cloudfront.net/blog/life_lately/3.jpeg",
+    focus: "50% 62%",
+  },
+  {
+    id: "trek",
+    location: "Machu Picchu, Peru",
+    coords: "13.1631°S 72.5450°W",
+    alt: "Standing above the terraces at Machu Picchu as the mist clears",
+    desktopSrc: "https://d3sh7ah1ts7yf7.cloudfront.net/blog/salkantay/166.jpeg",
+    focus: "50% 43%",
+  },
+  {
+    id: "valley",
+    location: "Yosemite, California",
+    coords: "37.7456°N 119.5936°W",
+    alt: "Standing above Yosemite Valley with the granite cliffs behind me",
+    desktopSrc: "https://d3sh7ah1ts7yf7.cloudfront.net/blog/yosemite/61.jpeg",
+    focus: "50% 44%",
   },
 ];
 
@@ -261,108 +272,6 @@ export const DARK_MAP_STYLES = [
   },
 ];
 
-// Ordered most to least current, so the first row carries what I actually work
-// with day to day. Java (Eclipse), Ruby, Backbone and Android were dropped -
-// they were accurate in 2018 and hadn't been touched since. Ruby still appears
-// in the Ex Ordo timeline entry, which is where dated experience belongs.
-export const SKILLS = [
-  {
-    name: "ai",
-    title: "AI & LLM Engineering",
-    content: skillStrings.ai,
-    icon: <Image src={AI} alt="ai" />,
-  },
-  {
-    name: "python",
-    title: "Python",
-    content: skillStrings.python,
-    icon: <Image src={Python} alt="python" />,
-  },
-  {
-    name: "typescript",
-    title: "TypeScript",
-    content: skillStrings.typescript,
-    icon: <Image src={Javascript} alt="typescript" />,
-  },
-  {
-    name: "cloud",
-    title: "Cloud & Serverless",
-    content: skillStrings.cloud,
-    icon: <Image src={Cloud} alt="cloud" />,
-  },
-  {
-    name: "infrastructure",
-    title: "Infrastructure & CI/CD",
-    content: skillStrings.infrastructure,
-    icon: <Image src={Infrastructure} alt="infrastructure" />,
-  },
-  {
-    name: "system_design",
-    title: "System Design",
-    content: skillStrings.systemDesign,
-    icon: <Image src={SystemDesign} alt="system_design" />,
-  },
-  {
-    name: "web_development",
-    title: "Web Development",
-    content: skillStrings.webDevelopment,
-    icon: <Image src={WebDev} alt="web_development" />,
-  },
-  {
-    name: "databases",
-    title: "Databases",
-    content: skillStrings.databases,
-    icon: <Image src={SQL} alt="databases" />,
-  },
-  {
-    name: "testing",
-    title: "Testing",
-    content: skillStrings.testing,
-    icon: <Image src={Testing} alt="testing" />,
-  },
-  {
-    name: "git",
-    title: "Git",
-    content: skillStrings.git,
-    icon: <Image src={Git} alt="git" />,
-  },
-  {
-    name: "a_b_testing",
-    title: "A/B Testing",
-    content: skillStrings.abTesting,
-    icon: <Image src={ABTesting} alt="a_b_testing" />,
-  },
-  {
-    name: "algorithms",
-    title: "Algorithms & Data Structures",
-    content: skillStrings.algorithms,
-    icon: <Image src={Algorithms} alt="algorithms" />,
-  },
-];
-
-export const CAPABILITY_GROUPS = [
-  {
-    title: "AI & ML",
-    icon: SKILLS[0].icon,
-    skills: [SKILLS[0], SKILLS[1]],
-  },
-  {
-    title: "Product Engineering",
-    icon: SKILLS[2].icon,
-    skills: [SKILLS[2], SKILLS[6], SKILLS[10]],
-  },
-  {
-    title: "Systems",
-    icon: SKILLS[3].icon,
-    skills: [SKILLS[3], SKILLS[4], SKILLS[5], SKILLS[7]],
-  },
-  {
-    title: "Engineering Craft",
-    icon: SKILLS[8].icon,
-    skills: [SKILLS[8], SKILLS[9], SKILLS[11]],
-  },
-];
-
 export const experience = [
   {
     color: "#ffe11b",
@@ -398,14 +307,6 @@ export const experience = [
     title: experienceStrings.nuigTitle,
     location: experienceStrings.nuigLocation,
     tasks: experienceStrings.nuigTasks,
-  },
-  {
-    color: "#253B80",
-    type: "school",
-    date: experienceStrings.yeatsDate,
-    title: experienceStrings.yeatsTitle,
-    location: experienceStrings.yeatsLocation,
-    tasks: experienceStrings.yeatsTasks,
   },
 ];
 

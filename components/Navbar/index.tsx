@@ -104,6 +104,7 @@ export default function Navbar() {
               {page}
             </a>
           ))}
+          <a href="/travel">Travel</a>
           <a
             href="https://blog.jameshurley.ie"
             target="_blank"

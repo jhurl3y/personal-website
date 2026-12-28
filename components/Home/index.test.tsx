@@ -28,6 +28,24 @@ describe("Travel photographs", () => {
     checkPhoto(4);
   });
 
+  it("enlarges the current image and links to the correct album", async () => {
+    const user = userEvent.setup();
+    render(<Home />);
+    const dialog = document.querySelector("dialog")!;
+    dialog.showModal = () => dialog.setAttribute("open", "");
+    await user.click(
+      screen.getByRole("button", { name: /Enlarge Table Mountain/ })
+    );
+    expect(screen.getByRole("link", { name: /Open album/ })).toHaveAttribute(
+      "href",
+      "https://blog.jameshurley.ie/photos/cape-town"
+    );
+    fireEvent.keyDown(dialog, { key: "ArrowRight" });
+    expect(dialog.textContent).not.toContain("Table Mountain");
+    fireEvent(dialog, new Event("close"));
+    expect(dialog).toBeEmptyDOMElement();
+  });
+
   it("only responds to arrow keys within the gallery and accepts a swipe", async () => {
     const user = userEvent.setup();
     render(<Home />);

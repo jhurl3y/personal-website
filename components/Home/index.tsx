@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import ZoomOutMap from "@mui/icons-material/ZoomOutMap";
 import Image from "next/image";
 import NorthEast from "@mui/icons-material/NorthEast";
 import ArrowDownward from "@mui/icons-material/ArrowDownward";
@@ -11,14 +12,28 @@ import Socials from "../Socials";
 import { Contours, Flight, Stamp } from "./Artwork";
 import styles from "./home.module.css";
 
+const destinations: Record<string, string> = {
+  streets: "life-lately",
+  trek: "salkantay",
+  valley: "yosemite",
+  first: "cape-town",
+  one: "lima",
+  three: "bolivia",
+  four: "cape-town",
+  five: "cape-town",
+  seven: "bolivia",
+};
 const format = (n: number) => String(n).padStart(2, "0");
 
 function Photographs() {
   const [slides, setSlides] = useState<typeof HERO_IMAGES | null>(null);
   const [index, setIndex] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+  const viewer = useRef<HTMLDialogElement>(null);
   const start = useRef<number | null>(null);
   const photos = slides ?? [HERO_IMAGES[0]];
   const current = photos[index] ?? HERO_IMAGES[0];
+  const album = destinations[current.id];
   const total = slides?.length ?? NUMBER_OF_IMAGES + 1;
 
   useEffect(() => {
@@ -58,7 +73,16 @@ function Photographs() {
             start.current = null;
           }}
         >
-          <div className={styles.photo}>
+          <button
+            type="button"
+            className={styles.photo}
+            onClick={() => {
+              setExpanded(true);
+              viewer.current?.showModal();
+            }}
+            aria-label={"Enlarge " + current.location}
+          >
+            <ZoomOutMap className={styles.zoom} />
             {photos.map((slide, i) => {
               const distance = Math.abs(index - i);
               if (distance > 1 && distance !== total - 1) return null;
@@ -77,13 +101,77 @@ function Photographs() {
                 />
               );
             })}
-          </div>
+          </button>
           <figcaption aria-live="polite" aria-atomic="true">
             <LocationOnOutlined /> {current.location}
           </figcaption>
         </figure>
         <Stamp />
       </div>
+      <dialog
+        ref={viewer}
+        onClose={() => setExpanded(false)}
+        aria-label="Full-screen photographs"
+        className={styles.viewer}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) viewer.current?.close();
+        }}
+        onTouchStart={(e) => {
+          start.current = e.touches.length === 1 ? e.touches[0].clientX : null;
+        }}
+        onTouchEnd={(e) => {
+          const x = start.current;
+          start.current = null;
+          if (x !== null && Math.abs(e.changedTouches[0].clientX - x) > 60)
+            step(e.changedTouches[0].clientX < x ? 1 : -1);
+        }}
+      >
+        {expanded && (
+          <>
+            <button
+              className={styles.close}
+              aria-label="Close photographs"
+              onClick={() => viewer.current?.close()}
+            >
+              ×
+            </button>
+            <button
+              className={styles.previous}
+              aria-label="Previous full-screen photo"
+              onClick={() => step(-1)}
+            >
+              ←
+            </button>
+            <div
+              className={styles.large}
+              style={{ backgroundImage: 'url("' + current.desktopSrc + '")' }}
+              role="img"
+              aria-label={current.alt}
+            />
+            <button
+              className={styles.next}
+              aria-label="Next full-screen photo"
+              onClick={() => step(1)}
+            >
+              →
+            </button>
+            <div className={styles.caption} aria-live="polite">
+              <span>{current.location}</span>
+              <a
+                href={
+                  album
+                    ? "https://blog.jameshurley.ie/photos/" + album
+                    : current.id === "six"
+                      ? "/travel#usa"
+                      : "/travel#per"
+                }
+              >
+                {album ? "Open album" : "Explore the globe"} ↗
+              </a>
+            </div>
+          </>
+        )}
+      </dialog>
       <div className={styles.controls}>
         <button
           className="icon-btn"

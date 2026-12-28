@@ -1,0 +1,40 @@
+.missing {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+  padding: 30px 0;
+}
+.missing h1 {
+  font-size: clamp(60px, 10vw, 148px);
+  margin-bottom: 20px;
+}
+.missing p {
+  margin: 0;
+}
+.sketch {
+  width: min(72vw, 390px);
+  margin-block: 18px;
+}
+.sketch svg {
+  position: static;
+  width: 100%;
+  display: block;
+  transform: none;
+}
+.sketch g {
+  animation: drift 3s ease-in-out infinite;
+}
+@keyframes drift {
+  50% {
+    transform: translate(-5px, 8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sketch g {
+    animation: none;
+  }
+}

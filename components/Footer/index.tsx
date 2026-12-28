@@ -1,3 +1,4 @@
+import Terminal from "./Terminal";
 import ArrowUpward from "@mui/icons-material/ArrowUpward";
 import { useIsClient } from "../../utils/useIsClient";
 import Socials from "../Socials";
@@ -8,7 +9,9 @@ export default function Footer() {
   const year = useIsClient() ? new Date().getFullYear() : null;
   return (
     <footer className={`wrap ${styles.footer}`}>
-      <p>© {year} James Hurley</p>
+      <p>
+        © {year} James Hurley <Terminal />
+      </p>
       <Socials />
       <SmoothAnchor
         href="#home"

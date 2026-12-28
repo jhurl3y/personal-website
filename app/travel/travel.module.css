@@ -1,0 +1,246 @@
+.page {
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 38% 53%, #4399831f, transparent 58%);
+}
+.page header,
+.heading,
+.actions,
+.main nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.page header {
+  height: var(--header);
+  font-size: 15px;
+  border-bottom: 1px solid var(--line);
+}
+.page header a:first-child {
+  margin-right: auto;
+}
+.main {
+  display: grid;
+  grid-template-columns: 56% minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto;
+  column-gap: 4%;
+  padding: min(3vh, 40px) 0;
+}
+.intro p:last-child {
+  margin-top: 8px;
+  color: var(--secondary);
+}
+.intro p:first-child {
+  margin-bottom: 8px;
+}
+.globe {
+  width: min(100%, clamp(310px, 100svh - var(--header) - 400px, 680px));
+  aspect-ratio: 1;
+  align-self: center;
+  justify-self: center;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+.globe:active {
+  cursor: grabbing;
+}
+.detail {
+  grid-area: 1/2/4/3;
+  align-self: center;
+}
+.heading {
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.heading h2 {
+  flex: 1;
+  font-size: clamp(28px, 3vw, 46px);
+}
+.heading button {
+  border: 1px solid var(--line);
+  font-size: 22px;
+}
+.detail figure {
+  background: #fffcf5;
+  color: #182f2a;
+  box-shadow: 0 12px 40px #12281821;
+  padding: 12px;
+  transform: rotate(2deg);
+  animation: arrive 0.4s ease-out;
+}
+.detail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+}
+.detail figcaption {
+  text-align: center;
+  font: 600 26px/1.5 var(--script);
+  padding-top: 6px;
+}
+.actions {
+  flex-wrap: wrap;
+  font-size: 15px;
+  gap: 0 22px;
+  margin-top: 22px;
+}
+.actions a {
+  padding: 10px 0;
+}
+.main nav {
+  grid-column: 1/-1;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.main nav a {
+  padding: 9px 16px;
+  border-radius: 32px;
+}
+.main nav a[aria-current] {
+  background: var(--ink);
+  color: var(--paper);
+}
+@keyframes arrive {
+  from {
+    transform: translateY(12px) rotate(-1deg);
+  }
+}
+@media (max-width: 800px) {
+  .page header {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .page header a {
+    white-space: nowrap;
+  }
+  .main {
+    display: flex;
+    flex-direction: column;
+    padding-top: 22px;
+  }
+  .globe {
+    width: min(94%, 390px);
+  }
+  .detail {
+    width: min(100%, 460px);
+  }
+  .heading {
+    margin-bottom: 12px;
+  }
+  .detail figure {
+    transform: rotate(1deg);
+    padding: 8px;
+  }
+  .detail figcaption {
+    font-size: 21px;
+  }
+  .main nav {
+    margin-top: 18px;
+    font-size: 14px;
+    gap: 2px;
+  }
+  .main nav a {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 365px) {
+  .page header {
+    gap: 6px;
+  }
+  .page header a:nth-child(2) {
+    display: none;
+  }
+}
+.years {
+  margin: 0 auto 18px;
+  width: min(100%, 480px);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.years > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.years button {
+  color: var(--accent);
+  font-weight: 600;
+  min-height: 32px;
+}
+.years input {
+  margin: 0;
+  width: 100%;
+  height: 28px;
+  display: block;
+  cursor: ew-resize;
+  accent-color: var(--accent);
+}
+.mark {
+  display: block;
+  width: 100%;
+}
+.zoom {
+  display: block;
+  position: relative;
+  width: 100%;
+  cursor: zoom-in;
+}
+.zoom span,
+.lightbox button {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: #102e2db8;
+  color: white;
+  border-radius: 50%;
+  font-size: 23px;
+  width: 42px;
+  height: 42px;
+  z-index: 1;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: #091913f5;
+  color: white;
+  cursor: zoom-out;
+}
+.lightbox img {
+  object-fit: contain;
+  pointer-events: none;
+}
+.lightbox button {
+  font-size: 32px;
+  top: 24px;
+  right: 24px;
+}
+.lightbox span {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: #061b1caa;
+  padding: 5px 16px;
+  border-radius: 18px;
+}
+@media (max-width: 800px) {
+  .globe {
+    width: min(78%, 320px);
+  }
+  .years {
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+}

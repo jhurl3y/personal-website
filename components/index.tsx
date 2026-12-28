@@ -1,6 +1,7 @@
 "use client";
 
 import Home from "./Home";
+import Projects from "./Projects";
 import About from "./About";
 import Experience from "./Experience";
 import Contact from "./Contact";
@@ -18,6 +19,7 @@ export default function Portfolio(props: PageProps) {
       <main>
         <Home />
         <About />
+        <Projects />
         <Experience />
         <Contact {...props} />
       </main>

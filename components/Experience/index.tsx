@@ -1,8 +1,7 @@
 import NorthEast from "@mui/icons-material/NorthEast";
 import Image from "next/image";
-import { CAPABILITY_GROUPS, experience } from "../../utils/constants";
+import { experience } from "../../utils/constants";
 import styles from "./experience.module.css";
-import Add from "@mui/icons-material/Add";
 
 export default function Experience() {
   return (
@@ -47,31 +46,6 @@ export default function Experience() {
             </li>
           ))}
         </ol>
-        <div>
-          <p className="kicker">Skills</p>
-          <h2>
-            My toolkit<span>.</span>
-          </h2>
-        </div>
-        <div>
-          {CAPABILITY_GROUPS.map(({ title, skills, icon }) => (
-            <details key={title} className={styles.skills}>
-              <summary>
-                <span aria-hidden="true">{icon}</span>
-                {title}
-                <Add />
-              </summary>
-              <div className={styles.lists}>
-                {skills.map((skill) => (
-                  <div key={skill.name}>
-                    <h3>{skill.title}</h3>
-                    <div dangerouslySetInnerHTML={{ __html: skill.content }} />
-                  </div>
-                ))}
-              </div>
-            </details>
-          ))}
-        </div>
       </div>
     </section>
   );

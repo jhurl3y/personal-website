@@ -1,10 +1,22 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import ArrowDownward from "@mui/icons-material/ArrowDownward";
 import { clamp, distance, timeline } from "./flight";
+import { localTime } from "./clock";
 import { draw } from "./sky";
 import styles from "./journey.module.css";
 
 export default function Journey() {
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => {
+    function refresh() {
+      setNow(new Date());
+    }
+    refresh();
+    const timer = setInterval(refresh, 15000);
+    return () => clearInterval(timer);
+  }, []);
+  const ireland = now && localTime("Europe/Dublin", now);
+  const california = now && localTime("America/Los_Angeles", now);
   const track = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const sky = useRef<HTMLCanvasElement>(null);
@@ -85,6 +97,17 @@ export default function Journey() {
     }
 
     measure();
+    // Activating the sticky flight changes the position of every later anchor.
+    const target = document.getElementById(location.hash.slice(1));
+    if (
+      media.matches &&
+      target &&
+      container.compareDocumentPosition(target) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ) {
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+      update();
+    }
     media.addEventListener("change", measure);
     window.addEventListener("resize", measure);
     window.addEventListener("scroll", update, { passive: true });
@@ -98,10 +121,15 @@ export default function Journey() {
   return (
     <div className={styles.track} ref={track}>
       <div className={styles.stage} ref={frame}>
-        <div className={styles.galway}>
+        <div className={styles.galway} data-light={ireland?.light}>
           <div className={styles.landscape} />
           <div className={styles.copy}>
-            <p className="kicker">Ireland</p>
+            <p className="kicker">
+              Ireland{" "}
+              {ireland && (
+                <time dateTime={ireland.time}>· {ireland.time} local</time>
+              )}
+            </p>
             <h3>
               Galway<span>.</span>
             </h3>
@@ -111,10 +139,17 @@ export default function Journey() {
             </p>
           </div>
         </div>
-        <div className={styles.bay}>
+        <div className={styles.bay} data-light={california?.light}>
           <div className={styles.landscape} />
           <div className={styles.copy}>
-            <p className="kicker">California</p>
+            <p className="kicker">
+              California{" "}
+              {california && (
+                <time dateTime={california.time}>
+                  · {california.time} local
+                </time>
+              )}
+            </p>
             <h3>
               San Francisco<span>.</span>
             </h3>

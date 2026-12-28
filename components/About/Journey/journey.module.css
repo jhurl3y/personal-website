@@ -323,3 +323,70 @@
     margin-top: 4px;
   }
 }
+.copy time {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+.stage [data-light="night"] {
+  color: #fff7e2;
+  background: radial-gradient(
+    ellipse at 68% 88%,
+    #587d89 5%,
+    #1d4058 54%,
+    #102535
+  );
+}
+.stage [data-light="night"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 84% 15%,
+      #fff5cd 0 2.2cqh,
+      #ffecaa3d 2.3cqh,
+      transparent 8cqh
+    ),
+    radial-gradient(1px 1px at 85% 13%, #fff8cdad, transparent) 0 0/103px 81px,
+    radial-gradient(1px 1px at 36% 63%, #fff8cdab, transparent) 0 0/78px 107px;
+}
+.stage [data-light="night"] .landscape {
+  mask-image: linear-gradient(transparent 2%, #0003 23%, black 47%);
+  filter: brightness(0.76) saturate(0.98);
+}
+.stage [data-light="night"] .landscape:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    #1a3654 2%,
+    #214666e0 21%,
+    #375678a8 40%,
+    #183b5a40 66%,
+    #102c4961
+  );
+}
+.stage [data-light="night"] .copy p:first-child,
+.stage [data-light="night"] .copy h3 span {
+  color: #ffb77c;
+}
+.stage [data-light="night"] .copy {
+  text-shadow: 0 1px 8px #0f253970;
+}
+.stage [data-light="dusk"] {
+  background: linear-gradient(128deg, #fbdfae, #fdbd94 53%, #ba8290);
+}
+.stage [data-light="dusk"] .landscape {
+  filter: sepia(0.14) saturate(1.13);
+}
+:global(.dark) .landscape {
+  opacity: 0.88;
+}
+@media (max-width: 640px) {
+  .stage [data-light="night"]::before {
+    background-position:
+      0 20px,
+      0 0,
+      0 0;
+  }
+}
