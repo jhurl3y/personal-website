@@ -55,3 +55,28 @@ it("scrubs the flight in both directions and releases the scroll listener", () =
   fireEvent.scroll(window);
   expect(draw).not.toHaveBeenCalled();
 });
+it("restores deep links below the flight after the stage height changes", () => {
+  const media = window.matchMedia("all");
+  vi.spyOn(window, "matchMedia").mockReturnValue({ ...media, matches: true });
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+    setTransform: vi.fn(),
+  } as unknown as CanvasRenderingContext2D);
+  const jump = vi.fn();
+  window.history.replaceState(null, "", "#projects");
+  try {
+    render(
+      <>
+        <Journey />
+        <div
+          id="projects"
+          ref={(el) => {
+            if (el) el.scrollIntoView = jump;
+          }}
+        />
+      </>
+    );
+    expect(jump).toHaveBeenCalledWith({ block: "start", behavior: "instant" });
+  } finally {
+    window.history.replaceState(null, "", "/");
+  }
+});

@@ -15,3 +15,53 @@
     width: 100%;
   }
 }
+.footer > p {
+  display: flex;
+  align-items: center;
+}
+.terminal {
+  border: 1px solid #4f746b;
+  border-radius: 15px;
+  background: #0a2522;
+  color: #fff6e2;
+  width: min(90vw, 540px);
+  max-height: 80svh;
+  padding: 0;
+  overflow-wrap: anywhere;
+  font:
+    15px/1.65 ui-monospace,
+    monospace;
+}
+.terminal > div {
+  padding: 24px;
+}
+.terminal::backdrop {
+  background: #061614aa;
+}
+.terminal strong,
+.terminal a {
+  color: #ffb375;
+}
+.terminal a {
+  display: block;
+  text-decoration: underline;
+}
+.terminal p {
+  color: #add0c5;
+  margin: 15px 0;
+}
+.close {
+  float: right;
+  font-size: 24px;
+  line-height: 1;
+}
+.terminal input {
+  background: none;
+  color: inherit;
+  font: inherit;
+  width: 85%;
+  border: none;
+}
+.terminal form {
+  margin-top: 16px;
+}

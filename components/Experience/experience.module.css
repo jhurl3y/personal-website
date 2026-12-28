@@ -79,63 +79,6 @@
   white-space: pre-wrap;
   font-size: 14px;
 }
-.skills {
-  border-top: 1px solid var(--line);
-}
-.skills:last-child {
-  border-bottom: 1px solid var(--line);
-}
-.skills summary {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  cursor: pointer;
-  list-style: none;
-  padding: 20px 0;
-  font-weight: 600;
-  font-size: 20px;
-}
-.skills summary::-webkit-details-marker {
-  display: none;
-}
-.skills summary:hover {
-  color: var(--accent);
-}
-.skills img {
-  width: 30px;
-  height: 30px;
-  display: block;
-  object-fit: contain;
-  filter: brightness(0.3);
-}
-:global(.dark) .skills img {
-  filter: brightness(0) invert(1);
-}
-.skills svg {
-  margin-left: auto;
-  transition: transform 0.2s;
-}
-.skills[open] svg {
-  transform: rotate(45deg);
-  color: var(--orange);
-}
-.lists {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  gap: 20px;
-  padding: 4px 0 28px;
-  color: var(--secondary);
-  font-size: 15px;
-}
-.lists h3 {
-  font-size: 17px;
-  margin-bottom: 8px;
-  color: var(--ink);
-}
-.lists ul {
-  margin: 0;
-  padding-left: 16px;
-}
 @media (max-width: 760px) {
   .memories {
     margin: 28px auto 40px;
@@ -153,5 +96,55 @@
   }
   .layout h2 {
     margin-bottom: 8px;
+  }
+}
+
+@media (min-width: 761px) and (min-height: 780px) {
+  .layout > div {
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header) + 32px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline li:not(:focus-within) {
+      animation: enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .timeline li:not(:last-child):after {
+      border: 0;
+      width: 1px;
+      background: var(--orange);
+      transform-origin: top;
+      animation: thread linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 42%;
+    }
+    .timeline li:before {
+      animation: mark linear both;
+      animation-timeline: view();
+      animation-range: entry 35% entry 70%;
+    }
+  }
+}
+@keyframes thread {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes mark {
+  from {
+    background: var(--paper);
+  }
+  to {
+    background: var(--orange);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0.55;
+    transform: translateY(14px);
   }
 }

@@ -4,3 +4,6 @@ out
 package-lock.json
 docs/lighthouse-before.json
 docs/lighthouse-after.json
+app/travel/countries.json
+
+.claude/

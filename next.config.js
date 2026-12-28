@@ -7,6 +7,11 @@ module.exports = {
     remotePatterns: [
       {
         protocol: "https",
+        hostname: "d3sh7ah1ts7yf7.cloudfront.net",
+        pathname: "/blog/**",
+      },
+      {
+        protocol: "https",
         hostname: "hurley-site-images.s3-eu-west-1.amazonaws.com",
         pathname: "/minified_new/**",
       },
